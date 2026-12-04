@@ -5,83 +5,133 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Veille AO : location de boxes</title>
 <style>
- body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
- header{background:#1f4e79;color:#fff;padding:16px 24px}
- header h1{margin:0;font-size:20px}
- header small{opacity:.85}
- main{padding:16px 24px}
- .bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
- input,select{padding:8px;border:1px solid #bbb;border-radius:6px;font-size:14px}
- input{min-width:260px}
- .kpi{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
- .card{background:#fff;border-radius:8px;padding:10px 16px;box-shadow:0 1px 3px #0002}
- .card b{font-size:22px;display:block}
- table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0002}
- th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}
- th{background:#e8eef4;cursor:pointer;white-space:nowrap}
- a{color:#0b5cad;text-decoration:none} a:hover{text-decoration:underline}
- .urgent{background:#fff1f0}
- .tag{padding:2px 6px;border-radius:4px;font-size:11px;color:#fff}
- .BOAMP{background:#2e7d32}.TED{background:#1565c0}
- .err{background:#fff3cd;padding:8px 12px;border-radius:6px;margin-bottom:12px}
+ :root{--bg:#f3f5f9;--card:#fff;--txt:#1d2433;--mut:#6b7385;--bd:#e4e8f0;--pri:#3b5bdb;--pri2:#edf1ff;--star:#f5b301;--red:#e03131;--redbg:#fff0f0;--orange:#e8590c;--orbg:#fff4e6;--green:#2f9e44;--grbg:#ebfbee;--sh:0 2px 10px rgba(20,30,60,.07)}
+ body.dark{--bg:#12151c;--card:#1b2030;--txt:#e8ebf3;--mut:#9aa3b8;--bd:#2a3146;--pri:#7c93ff;--pri2:#252c47;--redbg:#3a1f23;--orbg:#3a2a1c;--grbg:#1c3324;--sh:0 2px 10px rgba(0,0,0,.4)}
+ *{box-sizing:border-box}
+ body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+ header{background:linear-gradient(135deg,#3b5bdb,#5f3dc4);color:#fff;padding:26px 24px 60px}
+ .wrap{max-width:1100px;margin:0 auto}
+ .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+ header h1{margin:0;font-size:24px}
+ header p{margin:6px 0 0;opacity:.85;font-size:13px}
+ .theme{background:#ffffff26;border:0;color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+ main{margin-top:-40px;padding:0 16px 40px}
+ .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+ .k{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh)}
+ .k b{display:block;font-size:26px}
+ .k span{color:var(--mut);font-size:12px}
+ .panel{background:var(--card);border-radius:14px;padding:14px;box-shadow:var(--sh);margin-bottom:16px}
+ .bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+ .bar input[type=text],.bar select{padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font-size:14px;background:var(--bg);color:var(--txt)}
+ .bar input[type=text]{flex:1;min-width:220px}
+ .chk{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);cursor:pointer}
+ .tabs{display:flex;gap:8px;margin-bottom:12px}
+ .tab{border:1px solid var(--bd);background:var(--card);color:var(--txt);padding:8px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+ .tab.on{background:var(--pri);border-color:var(--pri);color:#fff}
+ .err{background:#fff3cd;color:#664d03;padding:10px 14px;border-radius:10px;margin-bottom:12px;font-size:13px}
+ .list{display:flex;flex-direction:column;gap:10px}
+ .ao{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);display:flex;gap:12px;border-left:5px solid var(--bd)}
+ .ao.urg{border-left-color:var(--red)}.ao.soon{border-left-color:var(--orange)}.ao.ok{border-left-color:var(--green)}
+ .star{background:none;border:0;font-size:26px;line-height:1;cursor:pointer;color:var(--bd);padding:0;align-self:flex-start}
+ .star:hover{color:var(--star)}.star.on{color:var(--star)}
+ .body{flex:1;min-width:0}
+ .t{font-weight:600;font-size:15px;line-height:1.35;color:var(--txt);text-decoration:none;display:block}
+ .t:hover{color:var(--pri)}
+ .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:var(--mut);align-items:center}
+ .pill{padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600}
+ .src{background:var(--pri2);color:var(--pri)}
+ .d-urg{background:var(--redbg);color:var(--red)}.d-soon{background:var(--orbg);color:var(--orange)}.d-ok{background:var(--grbg);color:var(--green)}.d-na{background:var(--bg);color:var(--mut)}
+ .empty{text-align:center;color:var(--mut);padding:40px 10px}
+ footer{text-align:center;color:var(--mut);font-size:12px;padding-bottom:24px}
 </style>
 </head>
 <body>
-<header>
- <h1>Veille appels d'offre : location de boxes / self-stockage</h1>
- <small id="maj">Chargement...</small>
-</header>
-<main>
+<header><div class="wrap">
+ <div class="top"><div>
+  <h1>📦 Veille appels d'offre : location de boxes</h1>
+  <p id="maj">Chargement...</p></div>
+  <button class="theme" id="theme" title="Mode sombre">🌙</button></div>
+</div></header>
+<main><div class="wrap">
  <div id="err"></div>
  <div class="kpi">
-  <div class="card"><b id="k1">0</b>avis affichés</div>
-  <div class="card"><b id="k2">0</b>échéance &lt; 7 jours</div>
-  <div class="card"><b id="k3">0</b>acheteurs</div>
+  <div class="k"><b id="k1">0</b><span>avis affichés</span></div>
+  <div class="k"><b id="k2">0</b><span>échéance sous 7 jours</span></div>
+  <div class="k"><b id="k4">0</b><span>nouveaux (3 derniers jours)</span></div>
+  <div class="k"><b id="k5">0</b><span>⭐ favoris</span></div>
  </div>
- <div class="bar">
-  <input id="q" placeholder="Rechercher (objet, acheteur, département)...">
-  <select id="src"><option value="">Toutes sources</option><option>BOAMP</option><option>TED</option></select>
-  <label><input type="checkbox" id="ouv" checked style="min-width:0"> Seulement les AO ouverts</label>
+ <div class="tabs">
+  <button class="tab on" id="tAll">Tous les avis</button>
+  <button class="tab" id="tFav">⭐ Mes favoris</button>
  </div>
- <table>
-  <thead><tr>
-   <th data-k="source">Source</th><th data-k="titre">Objet</th><th data-k="acheteur">Acheteur</th>
-   <th data-k="departement">Dép.</th><th data-k="date_pub">Publié</th><th data-k="date_limite">Date limite</th>
-  </tr></thead>
-  <tbody id="rows"></tbody>
- </table>
-</main>
+ <div class="panel"><div class="bar">
+  <input type="text" id="q" placeholder="Rechercher (objet, acheteur, département)...">
+  <select id="src"><option value="">Toutes sources</option></select>
+  <select id="sort">
+   <option value="date_pub">Tri : plus récents</option>
+   <option value="date_limite">Tri : échéance proche</option>
+   <option value="acheteur">Tri : acheteur (A-Z)</option>
+  </select>
+  <label class="chk"><input type="checkbox" id="ouv" checked> Seulement les AO ouverts</label>
+ </div></div>
+ <div class="list" id="list"></div>
+ <footer>Sources : BOAMP, TED et flux RSS. Actualisation automatique toutes les heures. Les favoris sont enregistrés dans ce navigateur.</footer>
+</div></main>
 <script>
-let DATA=[], sortK="date_pub", sortAsc=false;
+let DATA=[],onlyFav=false;
 const $=id=>document.getElementById(id);
-const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let FAV=new Set();
+try{FAV=new Set(JSON.parse(localStorage.getItem("fav_ao")||"[]"))}catch(e){}
+const saveFav=()=>{try{localStorage.setItem("fav_ao",JSON.stringify([...FAV]))}catch(e){}};
+if(localStorage.getItem("theme")==="dark"){document.body.classList.add("dark");$("theme").textContent="☀️"}
+$("theme").onclick=()=>{const d=document.body.classList.toggle("dark");$("theme").textContent=d?"☀️":"🌙";try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}};
+const fmt=d=>{if(!d)return"";const p=d.slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d};
+const jours=d=>Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5);
 function render(){
- const q=$("q").value.toLowerCase(), s=$("src").value, ouv=$("ouv").checked;
+ const q=$("q").value.toLowerCase(),s=$("src").value,ouv=$("ouv").checked,k=$("sort").value;
  const today=new Date().toISOString().slice(0,10);
- const in7=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+ const d3=new Date(Date.now()-3*864e5).toISOString().slice(0,10);
  let f=DATA.filter(a=>(!s||a.source===s)
-  &&(!q||(a.titre+" "+a.acheteur+" "+a.departement).toLowerCase().includes(q))
-  &&(!ouv||!a.date_limite||a.date_limite>=today));
- f.sort((a,b)=>{const x=a[sortK]||"",y=b[sortK]||"";return (x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
+  &&(!onlyFav||FAV.has(a.id))
+  &&(!q||((a.titre||"")+" "+(a.acheteur||"")+" "+(a.departement||"")).toLowerCase().includes(q))
+  &&(!ouv||onlyFav||!a.date_limite||a.date_limite>=today));
+ f.sort((a,b)=>{
+  if(k==="date_limite"){const x=a.date_limite||"9999",y=b.date_limite||"9999";return x<y?-1:x>y?1:0}
+  if(k==="acheteur"){return (a.acheteur||"").localeCompare(b.acheteur||"")}
+  const x=a.date_pub||"",y=b.date_pub||"";return x<y?1:x>y?-1:0});
  $("k1").textContent=f.length;
- $("k2").textContent=f.filter(a=>a.date_limite&&a.date_limite>=today&&a.date_limite<=in7).length;
- $("k3").textContent=new Set(f.map(a=>a.acheteur)).size;
- $("rows").innerHTML=f.map(a=>{
-  const urg=a.date_limite&&a.date_limite>=today&&a.date_limite<=in7;
-  const t=a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.titre)}</a>`:esc(a.titre);
-  return `<tr class="${urg?"urgent":""}"><td><span class="tag ${esc(a.source)}">${esc(a.source)}</span></td><td>${t}</td><td>${esc(a.acheteur)}</td><td>${esc(a.departement)}</td><td>${esc(a.date_pub)}</td><td><b>${esc(a.date_limite)}</b></td></tr>`;
- }).join("")||'<tr><td colspan="6">Aucun avis pour le moment.</td></tr>';
+ $("k2").textContent=DATA.filter(a=>a.date_limite&&jours(a.date_limite)>=0&&jours(a.date_limite)<=7).length;
+ $("k4").textContent=DATA.filter(a=>a.date_pub>=d3).length;
+ $("k5").textContent=FAV.size;
+ $("list").innerHTML=f.map(a=>{
+  let cls="",badge='<span class="pill d-na">Échéance non indiquée</span>';
+  if(a.date_limite){const j=jours(a.date_limite);
+   if(j<0){badge='<span class="pill d-na">Clôturé le '+fmt(a.date_limite)+'</span>'}
+   else if(j<=7){cls="urg";badge='<span class="pill d-urg">⏰ J-'+j+' · '+fmt(a.date_limite)+'</span>'}
+   else if(j<=15){cls="soon";badge='<span class="pill d-soon">J-'+j+' · '+fmt(a.date_limite)+'</span>'}
+   else{cls="ok";badge='<span class="pill d-ok">J-'+j+' · '+fmt(a.date_limite)+'</span>'}}
+  const on=FAV.has(a.id);
+  const t=a.url?'<a class="t" href="'+esc(a.url)+'" target="_blank" rel="noopener">'+esc(a.titre)+'</a>':'<span class="t">'+esc(a.titre)+'</span>';
+  return '<div class="ao '+cls+'"><button class="star '+(on?"on":"")+'" data-id="'+esc(a.id)+'" title="Favori">'+(on?"★":"☆")+'</button><div class="body">'+t
+   +'<div class="meta"><span class="pill src">'+esc(a.source)+'</span>'+badge
+   +(a.acheteur?'<span>🏛️ '+esc(a.acheteur)+'</span>':'')
+   +(a.departement?'<span>📍 Dép. '+esc(a.departement)+'</span>':'')
+   +'<span>Publié le '+fmt(a.date_pub)+'</span></div></div></div>';
+ }).join("")||'<div class="empty">'+(onlyFav?"Aucun favori. Clique sur l'étoile ☆ d'un avis pour l'ajouter.":"Aucun avis pour le moment.")+'</div>';
 }
+$("list").addEventListener("click",e=>{const b=e.target.closest(".star");if(!b)return;
+ const id=b.dataset.id;FAV.has(id)?FAV.delete(id):FAV.add(id);saveFav();render()});
+$("tAll").onclick=()=>{onlyFav=false;$("tAll").classList.add("on");$("tFav").classList.remove("on");render()};
+$("tFav").onclick=()=>{onlyFav=true;$("tFav").classList.add("on");$("tAll").classList.remove("on");render()};
 fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
  DATA=d.avis||[];
- $("maj").textContent=d.maj?"Dernière mise à jour : "+new Date(d.maj).toLocaleString("fr-FR")+" (actualisation toutes les heures)":"En attente de la première mise à jour...";
- if(d.erreurs&&d.erreurs.length)$("err").innerHTML='<div class="err">Source en erreur : '+d.erreurs.map(esc).join(" | ")+'</div>';
+ [...new Set(DATA.map(a=>a.source))].forEach(x=>{const o=document.createElement("option");o.textContent=x;$("src").appendChild(o)});
+ $("maj").textContent=d.maj?"Dernière mise à jour : "+new Date(d.maj).toLocaleString("fr-FR")+" · actualisation toutes les heures":"En attente de la première mise à jour...";
+ if(d.erreurs&&d.erreurs.length)$("err").innerHTML='<div class="err">⚠️ Source en erreur : '+d.erreurs.map(esc).join(" | ")+'</div>';
  render();
 }).catch(e=>{$("maj").textContent="Erreur de chargement des données"});
-["q","src","ouv"].forEach(i=>$(i).addEventListener("input",render));
-document.querySelectorAll("th").forEach(th=>th.addEventListener("click",()=>{
- const k=th.dataset.k; sortAsc=(sortK===k)?!sortAsc:true; sortK=k; render();
-}));
+["q","src","ouv","sort"].forEach(i=>$(i).addEventListener("input",render));
 </script>
 </body>
 </html>

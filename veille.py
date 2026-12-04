@@ -1,54 +1,40 @@
 #!/usr/bin/env python3
 """Veille appels d'offre : location de boxes / self-stockage / garde-meubles / archives.
-Sources : BOAMP (OpenDataSoft, mots-cles + CPV), TED (API v3, mots-cles + CPV),
-flux RSS optionnels (sources_rss.txt). Ecrit docs/data.json pour le site."""
+Sources : BOAMP (OpenDataSoft), TED (API v3), flux RSS optionnels (sources_rss.txt).
+Ecrit docs/data.json pour le site."""
 
 import json
 import os
-import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 import requests
 
 MOTS_CLES = [
-    # stockage / box
-    "location de box", "location de boxes", "location d'un box", "location de box de stockage",
-    "box de stockage", "boxes de stockage", "box sécurisé", "box securise",
-    "self-stockage", "self stockage", "selfstockage", "self-storage", "self storage",
-    "garde-meuble", "garde meuble", "garde-meubles", "garde meubles", "gardemeuble",
-    "stockage de mobilier", "stockage de matériel", "stockage de materiel",
-    "location d'espace de stockage", "location d'espaces de stockage",
+    # box / self-stockage
+    "location de box", "location de boxes", "box de stockage", "boxes de stockage",
+    "self-stockage", "self stockage", "self-storage", "self storage",
+    "box sécurisé", "box securise", "location d'espace de stockage",
     "location de local de stockage", "location de locaux de stockage",
-    "location de surface de stockage", "mise à disposition de locaux de stockage",
-    "mise a disposition de locaux de stockage", "espace de stockage",
-    "entrepôt de stockage", "location d'entrepôt", "location de garde-meuble",
-    "conteneur de stockage", "location de conteneurs", "container de stockage",
-    "stockage temporaire", "stockage de biens", "stockage de véhicules",
+    "location d'entrepôt", "location d'entrepot", "location de conteneur",
+    "conteneur de stockage", "stockage temporaire", "stockage de mobilier",
+    "stockage de véhicules", "stockage de materiel", "stockage de matériel",
+    "mise à disposition de locaux de stockage",
+    # garde-meubles
+    "garde-meuble", "garde meuble", "garde-meubles", "gardemeuble",
+    "déménagement et garde", "demenagement et garde",
     # archives
-    "archivage externalisé", "archivage externalise", "stockage d'archives",
-    "externalisation des archives", "conservation d'archives", "gestion des archives",
-    "stockage de documents", "archivage physique", "tiers archivage",
-    # demenagement / mobilier
-    "déménagement et garde-meuble", "demenagement et garde meuble",
-    "stockage de mobilier urbain", "stockage des archives",
+    "archivage externalisé", "archivage externalise", "tiers archivage",
+    "externalisation des archives", "conservation d'archives",
+    "stockage d'archives", "stockage de documents", "archivage physique",
+    "gestion externalisée des archives",
 ]
-CPV = [
-    "63121000",  # stockage et entreposage
-    "63121100",  # stockage
-    "63120000",  # services d'entreposage
-    "70310000",  # location de bâtiments
-    "70220000",  # location de biens non résidentiels
-    "70300000",  # location de biens immobiliers
-    "79995100",  # archivage
-    "79995000",  # gestion de bibliothèques/archives
-    "98341000",  # services de logement
-    "60100000",  # transport (demenagement)
-    "98392000",  # services de déménagement
-]
+CPV = ["63121000", "63121100", "63120000", "70310000", "70220000", "70200000",
+       "79995100", "79995000", "98341000", "60100000", "98392000"]
 EXCLUSIONS = ["box internet", "box adsl", "box fibre", "box tv", "box opérateur",
-              "box operateur", "box 4g", "box wifi"]
+              "box 4g", "box wifi"]
 
 JOURS = int(os.getenv("JOURS_HISTORIQUE", "30"))
 DATA_FILE = Path("docs/data.json")
@@ -69,7 +55,7 @@ def pertinent(texte):
 
 def chercher_boamp():
     depuis = (date.today() - timedelta(days=JOURS)).isoformat()
-    clauses = " OR ".join('search("%s")' % m for m in MOTS_CLES)
+    clauses = " OR ".join('search("%s")' % m.replace('"', "") for m in MOTS_CLES)
     where = "dateparution >= date'%s' AND (%s)" % (depuis, clauses)
     resultats, offset = [], 0
     while offset < 1000:
@@ -109,7 +95,10 @@ def _texte(v):
     return str(v or "")
 
 
-def _ted_requete(query):
+def chercher_ted():
+    depuis = (date.today() - timedelta(days=JOURS)).strftime("%Y%m%d")
+    query = ("organisation-country-buyer=FRA AND publication-date>=%s "
+             "AND classification-cpv IN (%s)" % (depuis, " ".join(CPV)))
     out, page = [], 1
     while page <= 5:
         body = {"query": query,
@@ -138,15 +127,8 @@ def _ted_requete(query):
     return out
 
 
-def chercher_ted():
-    depuis = (date.today() - timedelta(days=JOURS)).strftime("%Y%m%d")
-    base = "organisation-country-buyer=FRA AND publication-date>=%s" % depuis
-    q_cpv = base + " AND classification-cpv IN (%s)" % " ".join(CPV)
-    return _ted_requete(q_cpv)
-
-
 def chercher_rss():
-    """Flux RSS optionnels : une URL par ligne dans sources_rss.txt."""
+    """Lit les flux RSS listes dans sources_rss.txt (un par ligne)."""
     if not RSS_FILE.exists():
         return []
     out = []
@@ -154,33 +136,36 @@ def chercher_rss():
         url = ligne.strip()
         if not url or url.startswith("#"):
             continue
-        r = requests.get(url, timeout=TIMEOUT, headers={"User-Agent": "veille-ao-box"})
+        r = requests.get(url, timeout=TIMEOUT, headers={"User-Agent": "veille-ao"})
         r.raise_for_status()
-        racine = ET.fromstring(r.content)
-        for item in racine.iter("item"):
-            titre = (item.findtext("title") or "").strip()
-            desc = re.sub("<[^>]+>", " ", item.findtext("description") or "")
+        root = ET.fromstring(r.content)
+        for it in root.iter("item"):
+            titre = (it.findtext("title") or "").strip()
+            desc = (it.findtext("description") or "")
             if not pertinent(titre + " " + desc):
                 continue
-            lien = (item.findtext("link") or "").strip()
-            out.append({
-                "id": "RSS-" + (item.findtext("guid") or lien),
-                "source": "RSS", "titre": titre, "acheteur": "",
-                "date_pub": date.today().isoformat(), "date_limite": "",
-                "departement": "", "url": lien,
-            })
+            lien = (it.findtext("link") or "").strip()
+            try:
+                d = parsedate_to_datetime(it.findtext("pubDate")).date().isoformat()
+            except Exception:
+                d = date.today().isoformat()
+            out.append({"id": "RSS-" + (lien or titre), "source": "RSS",
+                        "titre": titre, "acheteur": "", "date_pub": d,
+                        "date_limite": "", "departement": "", "url": lien})
     return out
 
 
 def main():
     avis, erreurs = [], []
-    for nom, fn in (("BOAMP", chercher_boamp), ("TED", chercher_ted), ("RSS", chercher_rss)):
+    for nom, fn in (("BOAMP", chercher_boamp), ("TED", chercher_ted),
+                    ("RSS", chercher_rss)):
         try:
             avis += fn()
         except Exception as e:
             erreurs.append("%s : %s" % (nom, e))
             print("[WARN] %s : %s" % (nom, e))
 
+    # Fusion avec l'historique existant (on garde les anciens avis)
     anciens = {}
     if DATA_FILE.exists():
         try:
