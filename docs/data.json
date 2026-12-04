@@ -1,7 +1,17 @@
 {
- "maj": "2026-12-04T10:42:14+00:00",
+ "maj": "2026-12-04T10:51:35+00:00",
  "erreurs": [],
  "avis": [
+  {
+   "id": "BOAMP-26-113541",
+   "source": "BOAMP",
+   "titre": "Accord-cadre de services pour l’Externalisation des archives intermédiaires de l’OPPIC",
+   "acheteur": "OPPIC",
+   "date_pub": "2026-11-25",
+   "date_limite": "",
+   "departement": "75",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-113541"
+  },
   {
    "id": "BOAMP-26-113393",
    "source": "BOAMP",
@@ -11,6 +21,60 @@
    "date_limite": "",
    "departement": "92",
    "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-113393"
+  },
+  {
+   "id": "TED-816967-2026",
+   "source": "TED",
+   "titre": "France – Services de manutention et d'entreposage de cargaisons – Prestations de déménagement, manutention, transport, destruction et garde meubles d'objets mobiliers, de matériels et de documents pour les différents sites du Département des Hauts-de-Seine",
+   "acheteur": [
+    "Département des Hauts-de-Seine"
+   ],
+   "date_pub": "2026-11-24",
+   "date_limite": "",
+   "departement": "",
+   "url": "https://ted.europa.eu/fr/notice/-/detail/816967-2026"
+  },
+  {
+   "id": "BOAMP-26-111910",
+   "source": "BOAMP",
+   "titre": "Prestations de traitement d'archives tous supports; prestations d'accompagnement au changement de gestion des archives",
+   "acheteur": "Ecole nationale des ponts et chaussées",
+   "date_pub": "2026-11-18",
+   "date_limite": "2026-12-22",
+   "departement": "77",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-111910"
+  },
+  {
+   "id": "BOAMP-26-109185",
+   "source": "BOAMP",
+   "titre": "Prestation d'externalisation des archives pour les besoins de l'EPCI de Corse",
+   "acheteur": "Etablissement Public du Commerce et de l'Industrie de Corse",
+   "date_pub": "2026-11-11",
+   "date_limite": "2026-12-14",
+   "departement": "20B",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-109185"
+  },
+  {
+   "id": "TED-784067-2026",
+   "source": "TED",
+   "titre": "France – Services d'archives – Prestation d'externalisation des archives pour les besoins de l'EPCI de Corse",
+   "acheteur": [
+    "Etablissement Public du Commerce et de l'Industrie de Corse"
+   ],
+   "date_pub": "2026-11-11",
+   "date_limite": "2026-12-14",
+   "departement": "",
+   "url": "https://ted.europa.eu/fr/notice/-/detail/784067-2026"
+  },
+  {
+   "id": "BOAMP-26-107341",
+   "source": "BOAMP",
+   "titre": "Fourniture et installation d'une solution mobile (conteneur) pour le stockage temporaire de corps",
+   "acheteur": "PRÉFECTURE DE POLICE",
+   "date_pub": "2026-11-04",
+   "date_limite": "2026-11-24",
+   "departement": "75",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-107341"
   }
  ]
 }
