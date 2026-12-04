@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-04T10:54:10+00:00",
+ "maj": "2026-12-04T11:03:07+00:00",
  "erreurs": [],
  "avis": [
   {
@@ -10,7 +10,10 @@
    "date_pub": "2026-11-25",
    "date_limite": "",
    "departement": "75",
-   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-113541"
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-113541",
+   "email": "ao.marchepublic@xelians.fr, departement.marches@oppic.fr, greffe.ta-paris@juradm.fr",
+   "tel": "0144594400, 0144977800, 0149337881",
+   "nb_boxes": 0
   },
   {
    "id": "BOAMP-26-113393",
@@ -20,7 +23,10 @@
    "date_pub": "2026-11-24",
    "date_limite": "",
    "departement": "92",
-   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-113393"
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-113393",
+   "email": "cellulecontact.achats@hauts-de-seine.fr, contact@demenagement-corvisier.com, greffe.ta-cergy-pontoise@juradm.fr",
+   "tel": "+33480041260, 0130173400, 0130173459",
+   "nb_boxes": 0
   },
   {
    "id": "TED-816967-2026",
@@ -32,7 +38,10 @@
    "date_pub": "2026-11-24",
    "date_limite": "",
    "departement": "",
-   "url": "https://ted.europa.eu/fr/notice/-/detail/816967-2026"
+   "url": "https://ted.europa.eu/fr/notice/-/detail/816967-2026",
+   "email": "",
+   "tel": "",
+   "nb_boxes": 0
   },
   {
    "id": "BOAMP-26-111910",
@@ -52,7 +61,10 @@
    "date_pub": "2026-11-11",
    "date_limite": "2026-12-14",
    "departement": "20B",
-   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-109185"
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-109185",
+   "email": "catherine.pietri@paca.gouv.fr, greffe.ta-bastia@juradm.fr, marches-publics@cci.corsica",
+   "tel": "+33480041260, 0484354554, 0495323855",
+   "nb_boxes": 0
   },
   {
    "id": "TED-784067-2026",
@@ -64,7 +76,10 @@
    "date_pub": "2026-11-11",
    "date_limite": "2026-12-14",
    "departement": "",
-   "url": "https://ted.europa.eu/fr/notice/-/detail/784067-2026"
+   "url": "https://ted.europa.eu/fr/notice/-/detail/784067-2026",
+   "email": "",
+   "tel": "",
+   "nb_boxes": 0
   },
   {
    "id": "BOAMP-26-107341",
@@ -74,7 +89,23 @@
    "date_pub": "2026-11-04",
    "date_limite": "2026-11-24",
    "departement": "75",
-   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-107341"
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-107341",
+   "email": "pp-dfcpp-marchespublics@interieur.gouv.fr",
+   "tel": "0151700011",
+   "nb_boxes": 0
+  },
+  {
+   "id": "RSS-https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcS0wS0IyZS0yUEJTVWxPUm1UdE5tNFNGUmZIdHRwZ0N0MDlLYmRtbE1nTVhBc3F6alVUVTB4MEcyTkxmVXgweHVoVXZuUm0yVEhxcXRHT01JQkwwUldRaUlmRTVBS0VtV2RhWjdGX2JmVG1td2hvNTA3ZG9lMmFYeWVoc3hvcDBJZ2VDWmhXNGQ2MU5VS2RkaHdYd2hyRVNhdnBEQ2U5VkY?oc=5",
+   "source": "RSS",
+   "titre": "Plus besoin de box pour votre téléphone fixe : voici comment ça marche - LesMobiles",
+   "acheteur": "LesMobiles",
+   "date_pub": "2026-10-27",
+   "date_limite": "",
+   "departement": "",
+   "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcS0wS0IyZS0yUEJTVWxPUm1UdE5tNFNGUmZIdHRwZ0N0MDlLYmRtbE1nTVhBc3F6alVUVTB4MEcyTkxmVXgweHVoVXZuUm0yVEhxcXRHT01JQkwwUldRaUlmRTVBS0VtV2RhWjdGX2JmVG1td2hvNTA3ZG9lMmFYeWVoc3hvcDBJZ2VDWmhXNGQ2MU5VS2RkaHdYd2hyRVNhdnBEQ2U5VkY?oc=5",
+   "email": "",
+   "tel": "",
+   "nb_boxes": 0
   }
  ]
 }
