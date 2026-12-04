@@ -1,2 +1,8 @@
-# Colle ici une adresse de flux RSS par ligne (les lignes commencant par # sont ignorees).
-# Exemple : https://exemple.fr/marches.rss
+# Une adresse de flux RSS par ligne (les lignes commencant par # sont ignorees).
+# Ajoute ici tes flux Google Alertes (Livraison : Flux RSS) ou autres flux.
+#
+# Les flux Google Actualites ci-dessous sont actifs : ils remontent des
+# articles/annonces de professionnels qui cherchent des locaux ou boxes.
+https://news.google.com/rss/search?q=%22recherche+box+de+stockage%22+OR+%22besoin+de+box%22+OR+%22recherche+local+de+stockage%22&hl=fr&gl=FR&ceid=FR:fr
+https://news.google.com/rss/search?q=%22appel+d%27offres%22+%22self-stockage%22+OR+%22garde-meuble%22+OR+%22location+de+boxes%22&hl=fr&gl=FR&ceid=FR:fr
+https://news.google.com/rss/search?q=%22recherche+des+boxes%22+OR+%22cherche+plusieurs+boxes%22+OR+%22location+de+plusieurs+boxes%22&hl=fr&gl=FR&ceid=FR:fr
