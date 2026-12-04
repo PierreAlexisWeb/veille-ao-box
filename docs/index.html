@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veille AO : location de boxes</title>
+<style>
+ body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222}
+ header{background:#1f4e79;color:#fff;padding:16px 24px}
+ header h1{margin:0;font-size:20px}
+ header small{opacity:.85}
+ main{padding:16px 24px}
+ .bar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px;align-items:center}
+ input,select{padding:8px;border:1px solid #bbb;border-radius:6px;font-size:14px}
+ input{min-width:260px}
+ .kpi{display:flex;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+ .card{background:#fff;border-radius:8px;padding:10px 16px;box-shadow:0 1px 3px #0002}
+ .card b{font-size:22px;display:block}
+ table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0002}
+ th,td{padding:8px 10px;text-align:left;border-bottom:1px solid #eee;font-size:13px;vertical-align:top}
+ th{background:#e8eef4;cursor:pointer;white-space:nowrap}
+ a{color:#0b5cad;text-decoration:none} a:hover{text-decoration:underline}
+ .urgent{background:#fff1f0}
+ .tag{padding:2px 6px;border-radius:4px;font-size:11px;color:#fff}
+ .BOAMP{background:#2e7d32}.TED{background:#1565c0}
+ .err{background:#fff3cd;padding:8px 12px;border-radius:6px;margin-bottom:12px}
+</style>
+</head>
+<body>
+<header>
+ <h1>Veille appels d'offre : location de boxes / self-stockage</h1>
+ <small id="maj">Chargement...</small>
+</header>
+<main>
+ <div id="err"></div>
+ <div class="kpi">
+  <div class="card"><b id="k1">0</b>avis affichés</div>
+  <div class="card"><b id="k2">0</b>échéance &lt; 7 jours</div>
+  <div class="card"><b id="k3">0</b>acheteurs</div>
+ </div>
+ <div class="bar">
+  <input id="q" placeholder="Rechercher (objet, acheteur, département)...">
+  <select id="src"><option value="">Toutes sources</option><option>BOAMP</option><option>TED</option></select>
+  <label><input type="checkbox" id="ouv" checked style="min-width:0"> Seulement les AO ouverts</label>
+ </div>
+ <table>
+  <thead><tr>
+   <th data-k="source">Source</th><th data-k="titre">Objet</th><th data-k="acheteur">Acheteur</th>
+   <th data-k="departement">Dép.</th><th data-k="date_pub">Publié</th><th data-k="date_limite">Date limite</th>
+  </tr></thead>
+  <tbody id="rows"></tbody>
+ </table>
+</main>
+<script>
+let DATA=[], sortK="date_pub", sortAsc=false;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function render(){
+ const q=$("q").value.toLowerCase(), s=$("src").value, ouv=$("ouv").checked;
+ const today=new Date().toISOString().slice(0,10);
+ const in7=new Date(Date.now()+7*864e5).toISOString().slice(0,10);
+ let f=DATA.filter(a=>(!s||a.source===s)
+  &&(!q||(a.titre+" "+a.acheteur+" "+a.departement).toLowerCase().includes(q))
+  &&(!ouv||!a.date_limite||a.date_limite>=today));
+ f.sort((a,b)=>{const x=a[sortK]||"",y=b[sortK]||"";return (x<y?-1:x>y?1:0)*(sortAsc?1:-1)});
+ $("k1").textContent=f.length;
+ $("k2").textContent=f.filter(a=>a.date_limite&&a.date_limite>=today&&a.date_limite<=in7).length;
+ $("k3").textContent=new Set(f.map(a=>a.acheteur)).size;
+ $("rows").innerHTML=f.map(a=>{
+  const urg=a.date_limite&&a.date_limite>=today&&a.date_limite<=in7;
+  const t=a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.titre)}</a>`:esc(a.titre);
+  return `<tr class="${urg?"urgent":""}"><td><span class="tag ${esc(a.source)}">${esc(a.source)}</span></td><td>${t}</td><td>${esc(a.acheteur)}</td><td>${esc(a.departement)}</td><td>${esc(a.date_pub)}</td><td><b>${esc(a.date_limite)}</b></td></tr>`;
+ }).join("")||'<tr><td colspan="6">Aucun avis pour le moment.</td></tr>';
+}
+fetch("data.json?t="+Date.now()).then(r=>r.json()).then(d=>{
+ DATA=d.avis||[];
+ $("maj").textContent=d.maj?"Dernière mise à jour : "+new Date(d.maj).toLocaleString("fr-FR")+" (actualisation toutes les heures)":"En attente de la première mise à jour...";
+ if(d.erreurs&&d.erreurs.length)$("err").innerHTML='<div class="err">Source en erreur : '+d.erreurs.map(esc).join(" | ")+'</div>';
+ render();
+}).catch(e=>{$("maj").textContent="Erreur de chargement des données"});
+["q","src","ouv"].forEach(i=>$(i).addEventListener("input",render));
+document.querySelectorAll("th").forEach(th=>th.addEventListener("click",()=>{
+ const k=th.dataset.k; sortAsc=(sortK===k)?!sortAsc:true; sortK=k; render();
+}));
+</script>
+</body>
+</html>
