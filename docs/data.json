@@ -1,1 +1,16 @@
-{"maj": null, "erreurs": [], "avis": []}
+{
+ "maj": "2026-12-04T10:42:14+00:00",
+ "erreurs": [],
+ "avis": [
+  {
+   "id": "BOAMP-26-113393",
+   "source": "BOAMP",
+   "titre": "Prestations de déménagement, manutention, transport, destruction et garde meubles d'objets mobiliers, de matériels et de documents pour les différents sites du Département des Hauts-de-Seine",
+   "acheteur": "Département des Hauts-de-Seine",
+   "date_pub": "2026-11-24",
+   "date_limite": "",
+   "departement": "92",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-113393"
+  }
+ ]
+}
