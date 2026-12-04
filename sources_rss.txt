@@ -1,0 +1,3 @@
+# Ajoute ici des flux RSS de plateformes de marches publics (une URL par ligne).
+# Les lignes commencant par # sont ignorees.
+# Exemple : https://exemple-plateforme.fr/rss/avis.xml
