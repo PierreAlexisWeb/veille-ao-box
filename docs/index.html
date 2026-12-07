@@ -97,7 +97,8 @@ if(localStorage.getItem("theme")==="dark"){document.body.classList.add("dark");$
 $("theme").onclick=()=>{const d=document.body.classList.toggle("dark");$("theme").textContent=d?"☀️":"🌙";try{localStorage.setItem("theme",d?"dark":"light")}catch(e){}};
 const fmt=d=>{if(!d)return"";const p=d.slice(0,10).split("-");return p.length===3?p[2]+"/"+p[1]+"/"+p[0]:d};
 const jours=d=>Math.ceil((new Date(d+"T23:59:59")-new Date())/864e5);
-const hasContact=a=>!!((a.email||"")||(a.tel||""));
+const contactValues=v=>String(v||"").split(/[;,]+/).map(x=>x.trim()).filter(Boolean);
+const hasContact=a=>contactValues(a.email).length>0||contactValues(a.tel).length>0;
 function render(){
  const q=$("q").value.toLowerCase(),s=$("src").value,ouv=$("ouv").checked,k=$("sort").value;
  const nb3=$("nb3").checked,avc=$("avc").checked;
@@ -133,8 +134,8 @@ function render(){
   let ct="";
   if(hasContact(a)){
    ct='<div class="contact">'
-    +(a.email?a.email.split(", ").map(e=>'<a href="mailto:'+esc(e)+'">✉️ '+esc(e)+'</a>').join(""):"")
-    +(a.tel?a.tel.split(", ").map(t=>'<a href="tel:'+esc(t)+'">📞 '+esc(t)+'</a>').join(""):"")
+    +contactValues(a.email).map(e=>'<a href="mailto:'+esc(e)+'">✉️ '+esc(e)+'</a>').join("")
+    +contactValues(a.tel).map(t=>'<a href="tel:'+esc(t)+'">📞 '+esc(t)+'</a>').join("")
     +'</div>';
   }
   return '<div class="ao '+cls+'"><button class="star '+(on?"on":"")+'" data-id="'+esc(a.id)+'" title="Favori">'+(on?"★":"☆")+'</button><div class="body">'+t

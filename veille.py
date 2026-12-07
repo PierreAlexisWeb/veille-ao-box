@@ -31,14 +31,17 @@ MOTS_CLES = [
     "stockage d'archives", "stockage de documents", "archivage physique",
     "gestion externalisée des archives",
     # besoins exprimes par des professionnels
-    "recherche box", "recherche des boxes", "recherche local de stockage",
-    "besoin de box", "besoin de stockage", "cherche plusieurs boxes",
+    "recherche box de stockage", "recherche des boxes", "recherche local de stockage",
+    "besoin de location de box", "besoin de box de stockage", "besoin de plusieurs boxes",
+    "besoin de stockage", "cherche plusieurs boxes",
     "location de plusieurs boxes", "plusieurs boxes",
 ]
 CPV = ["63121000", "63121100", "63120000", "70310000", "70220000", "70200000",
        "79995100", "79995000", "98341000", "60100000", "98392000"]
-EXCLUSIONS = ["box internet", "box adsl", "box fibre", "box tv", "box opérateur",
-              "box 4g", "box wifi"]
+EXCLUSIONS = ["téléphone fixe", "telephone fixe", "téléphonie fixe",
+              "telephonie fixe", "forfait mobile", "forfait", "abonnement",
+              "box internet", "box adsl", "box fibre", "box tv", "box opérateur",
+              "box 4g", "box wifi", "fibre"]
 
 JOURS = int(os.getenv("JOURS_HISTORIQUE", "30"))
 DATA_FILE = Path("docs/data.json")
