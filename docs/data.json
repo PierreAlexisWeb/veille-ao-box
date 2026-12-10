@@ -1,7 +1,35 @@
 {
- "maj": "2026-12-09T14:35:52+00:00",
+ "maj": "2026-12-10T05:37:34+00:00",
  "erreurs": [],
  "avis": [
+  {
+   "id": "BOAMP-26-119080",
+   "source": "BOAMP",
+   "titre": "PRESTATIONS DE DEMENAGEMENT, DE GARDE-MEUBLES ET DE MISE EN REBUT",
+   "acheteur": "EFS ILE-DE-FRANCE",
+   "date_pub": "2026-12-10",
+   "date_limite": "2027-01-11",
+   "departement": "94",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-119080",
+   "email": "greffe.ta-melun@juradm.fr, marches-publics.idf@efs.sante.fr",
+   "tel": "+33160566630, 0143905000, 0159978338",
+   "nb_boxes": 0
+  },
+  {
+   "id": "TED-859195-2026",
+   "source": "TED",
+   "titre": "France – Services de déplacement – PRESTATIONS DE DEMENAGEMENT, DE GARDE-MEUBLES ET DE MISE EN REBUT",
+   "acheteur": [
+    "EFS ILE-DE-FRANCE"
+   ],
+   "date_pub": "2026-12-10",
+   "date_limite": "2027-01-11",
+   "departement": "",
+   "url": "https://ted.europa.eu/fr/notice/-/detail/859195-2026",
+   "email": "",
+   "tel": "",
+   "nb_boxes": 0
+  },
   {
    "id": "BOAMP-26-113541",
    "source": "BOAMP",
