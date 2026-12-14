@@ -1,7 +1,20 @@
 {
- "maj": "2026-12-13T09:33:33+00:00",
+ "maj": "2026-12-14T01:41:41+00:00",
  "erreurs": [],
  "avis": [
+  {
+   "id": "BOAMP-26-120115",
+   "source": "BOAMP",
+   "titre": "Le marché public a pour objet des prestations de numérisation, de réexpédition et d’archivage physique de titres d’identité et divers documents.",
+   "acheteur": "AGENCE NATIONALE DES TITRES SECURISES",
+   "date_pub": "2026-12-13",
+   "date_limite": "2027-01-25",
+   "departement": "8, 75",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-120115",
+   "email": "ants-marches@interieur.gouv.fr, greffe.ta-chalons-en-champagne@juradm.fr, greffe.ta-chalons-enchampagne@juradm.fr",
+   "tel": "0326200024, 0326668687",
+   "nb_boxes": 0
+  },
   {
    "id": "BOAMP-26-119080",
    "source": "BOAMP",
