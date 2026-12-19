@@ -1,6 +1,8 @@
 {
- "maj": "2026-12-18T21:01:05+00:00",
- "erreurs": [],
+ "maj": "2026-12-19T01:07:46+00:00",
+ "erreurs": [
+  "BOAMP : Unterminated string starting at: line 1 column 214021 (char 214020)"
+ ],
  "avis": [
   {
    "id": "BOAMP-26-120115",
