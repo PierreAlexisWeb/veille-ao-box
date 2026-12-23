@@ -1,7 +1,20 @@
 {
- "maj": "2026-12-23T09:45:58+00:00",
+ "maj": "2026-12-23T17:09:32+00:00",
  "erreurs": [],
  "avis": [
+  {
+   "id": "BOAMP-26-124523",
+   "source": "BOAMP",
+   "titre": "Lavage et stockage de matériels de prêt pour les évènements",
+   "acheteur": "Grand Annecy",
+   "date_pub": "2026-12-23",
+   "date_limite": "",
+   "departement": "74",
+   "url": "https://www.boamp.fr/pages/avis/?q=idweb:26-124523",
+   "email": "",
+   "tel": "0667930001",
+   "nb_boxes": 0
+  },
   {
    "id": "BOAMP-26-120115",
    "source": "BOAMP",
